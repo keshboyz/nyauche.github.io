@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nyauche Okello Otieno — GIS & Remote Sensing Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #222222;
+    --border-light: #2e2e2e;
+    --accent: #00ff87;
+    --accent-dim: rgba(0,255,135,0.08);
+    --accent-dim2: rgba(0,255,135,0.15);
+    --text: #f0f0f0;
+    --text-muted: #888;
+    --text-dim: #555;
+    --font: 'Space Grotesk', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,135,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,135,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%);
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 2rem;
+  }
+  .hero h1 .line2 { color: var(--accent); display: block; }
+  .hero-desc {
+    max-width: 540px;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent);
+    color: #000;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0.75rem 1.75rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border-light);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0.75rem 1.75rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); background: var(--accent-dim); }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; right: 3rem;
+    font-family: var(--mono); font-size: 11px; color: var(--text-dim);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    writing-mode: vertical-rl;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block; width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--text-dim), transparent);
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 3.5rem;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .skill-card {
+    background: var(--surface);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--surface2); }
+  .skill-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .skill-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .skill-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  /* PROJECT */
+  #projects { border-bottom: 1px solid var(--border); }
+  .project-featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .project-visual {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 3rem;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 340px;
+    position: relative; overflow: hidden;
+  }
+  .project-map-art {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+  }
+  .project-info { padding: 3rem; }
+  .project-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+  }
+  .project-info h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .project-info p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .project-techs { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .exp-items { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-meta { }
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.4rem;
+  }
+  .exp-company {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .exp-content h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .exp-content ul {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .exp-content li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-content li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--text-dim);
+    font-size: 12px;
+  }
+
+  /* CONTACT */
+  #contact {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 8rem 3rem;
+  }
+  #contact .section-title { margin-bottom: 1rem; }
+  #contact .sub {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+  .contact-links {
+    display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid var(--border-light);
+    padding: 0.6rem 1.2rem;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .contact-item:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer p {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .project-featured { grid-template-columns: 1fr; }
+    .project-visual { border-right: none; border-bottom: 1px solid var(--border); min-height: 200px; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">NYO_</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <p class="hero-tag">GIS · Remote Sensing · Data · Design</p>
+  <h1>
+    Nyauche<br>
+    <span class="line2">Okello</span>
+  </h1>
+  <p class="hero-desc">
+    Geospatial Information Science specialist turning complex spatial datasets into clear,
+    actionable insights — from satellite imagery to interactive maps, field data to predictive models.
+  </p>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn-primary">View my work ↓</a>
+    <a href="#contact" class="btn-secondary">Get in touch</a>
+  </div>
+  <span class="hero-scroll">Scroll</span>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Capabilities</p>
+  <h2 class="section-title">What I bring</h2>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🗺️</div>
+      <h3>GIS & Spatial Analysis</h3>
+      <p>Expert-level mapping, geo-database management, cartography, and spatial analysis for infrastructure and environmental projects.</p>
+      <div class="skill-tags">
+        <span class="tag">ArcGIS</span>
+        <span class="tag">QGIS</span>
+        <span class="tag">GPS</span>
+        <span class="tag">CartoDB</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🛰️</div>
+      <h3>Remote Sensing</h3>
+      <p>Satellite imagery interpretation, land cover change analysis, field ground-truthing, and multi-temporal assessment.</p>
+      <div class="skill-tags">
+        <span class="tag">ENVI</span>
+        <span class="tag">NDVI</span>
+        <span class="tag">Land Cover</span>
+        <span class="tag">SAR</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">💻</div>
+      <h3>Programming</h3>
+      <p>Software development across web, desktop, and backend platforms with hands-on experience in spatial scripting.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">C++</span>
+        <span class="tag">Java</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">📊</div>
+      <h3>Data Analysis & Annotation</h3>
+      <p>Processing, structuring, and annotating large datasets for downstream ML and geospatial modelling pipelines.</p>
+      <div class="skill-tags">
+        <span class="tag">Data Annotation</span>
+        <span class="tag">Excel</span>
+        <span class="tag">Visualization</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🎨</div>
+      <h3>Graphic Design</h3>
+      <p>Creating visual communication materials, infographics, and cartographic layouts for reports and presentations.</p>
+      <div class="skill-tags">
+        <span class="tag">Illustrator</span>
+        <span class="tag">Photoshop</span>
+        <span class="tag">Cartography</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🎬</div>
+      <h3>Video Editing</h3>
+      <p>Editing and producing educational and professional video content for STEM and technical audiences.</p>
+      <div class="skill-tags">
+        <span class="tag">Premiere</span>
+        <span class="tag">DaVinci Resolve</span>
+        <span class="tag">After Effects</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Selected work</p>
+  <h2 class="section-title">Projects</h2>
+
+  <!-- Featured project -->
+  <div class="project-featured">
+    <div class="project-visual">
+      <!-- SVG map art representing the research area -->
+      <svg class="project-map-art" viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <!-- Grid lines -->
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,255,135,0.06)" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="340" fill="#111"/>
+        <rect width="400" height="340" fill="url(#grid)"/>
+
+        <!-- Topographic contour-like lines -->
+        <ellipse cx="200" cy="170" rx="160" ry="110" fill="none" stroke="rgba(0,255,135,0.12)" stroke-width="1"/>
+        <ellipse cx="200" cy="170" rx="120" ry="80" fill="none" stroke="rgba(0,255,135,0.16)" stroke-width="1"/>
+        <ellipse cx="200" cy="170" rx="82" ry="54" fill="none" stroke="rgba(0,255,135,0.2)" stroke-width="1"/>
+        <ellipse cx="200" cy="170" rx="48" ry="30" fill="none" stroke="rgba(0,255,135,0.28)" stroke-width="1"/>
+        <ellipse cx="200" cy="170" rx="20" ry="12" fill="rgba(0,255,135,0.1)" stroke="rgba(0,255,135,0.5)" stroke-width="1"/>
+
+        <!-- River line -->
+        <path d="M 30 80 Q 90 120 140 150 Q 190 180 260 200 Q 320 220 380 240" fill="none" stroke="rgba(80,160,255,0.4)" stroke-width="2"/>
+        <path d="M 30 90 Q 88 128 140 158 Q 192 188 260 208 Q 318 228 380 248" fill="none" stroke="rgba(80,160,255,0.15)" stroke-width="3"/>
+
+        <!-- Data points scattered -->
+        <circle cx="120" cy="140" r="3" fill="#00ff87" opacity="0.6"/>
+        <circle cx="180" cy="160" r="3" fill="#00ff87" opacity="0.6"/>
+        <circle cx="240" cy="155" r="3" fill="#00ff87" opacity="0.6"/>
+        <circle cx="165" cy="190" r="3" fill="#00ff87" opacity="0.6"/>
+        <circle cx="220" cy="185" r="3" fill="#00ff87" opacity="0.6"/>
+        <circle cx="280" cy="175" r="3" fill="#00ff87" opacity="0.6"/>
+        <circle cx="145" cy="215" r="3" fill="#00ff87" opacity="0.6"/>
+        <circle cx="310" cy="150" r="3" fill="#00ff87" opacity="0.6"/>
+        <circle cx="90" cy="180" r="3" fill="#ffd166" opacity="0.5"/>
+        <circle cx="260" cy="210" r="3" fill="#ffd166" opacity="0.5"/>
+        <circle cx="330" cy="190" r="3" fill="#ffd166" opacity="0.5"/>
+        <circle cx="200" cy="170" r="4" fill="#ff6b6b" opacity="0.7"/>
+
+        <!-- Legend-like label -->
+        <rect x="16" y="290" width="100" height="34" fill="rgba(0,0,0,0.7)" rx="2"/>
+        <circle cx="28" cy="303" r="3" fill="#00ff87"/>
+        <text x="36" y="307" fill="rgba(255,255,255,0.6)" font-size="9" font-family="monospace">Suitable zone</text>
+        <circle cx="28" cy="316" r="3" fill="#ffd166"/>
+        <text x="36" y="320" fill="rgba(255,255,255,0.6)" font-size="9" font-family="monospace">Marginal zone</text>
+
+        <!-- Title overlay -->
+        <text x="200" y="30" fill="rgba(0,255,135,0.7)" font-size="10" font-family="monospace" text-anchor="middle" letter-spacing="2">NJORO CONSTITUENCY · KENYA</text>
+      </svg>
+    </div>
+
+    <div class="project-info">
+      <p class="project-num">RESEARCH PROJECT · 2024</p>
+      <h3>Spatio-temporal Assessment & Prediction of Ecological Conditions for Sunflower Cultivation</h3>
+      <p>
+        A multi-model geospatial study of Njoro Constituency analysing how soil type, rainfall, temperature,
+        and land use patterns influence the suitability of sunflower farming — with predictive modelling
+        to guide future agricultural planning.
+      </p>
+      <div class="project-techs">
+        <span class="tag">ArcGIS</span>
+        <span class="tag">QGIS</span>
+        <span class="tag">Remote Sensing</span>
+        <span class="tag">Python</span>
+        <span class="tag">Multi-model Analysis</span>
+        <span class="tag">NDVI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smaller project cards -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-top: none;">
+
+    <div class="skill-card">
+      <p class="project-num" style="margin-bottom: 0.75rem;">KENHA · 2023</p>
+      <h3 style="font-size: 1rem; margin-bottom: 0.6rem;">Highway Infrastructure Mapping</h3>
+      <p style="font-size: 13px; color: var(--text-muted);">GPS data collection, spatial analysis, and geo-database management for South Rift Region highway projects at Kenya National Highways Authority.</p>
+      <div class="skill-tags" style="margin-top: 1rem;">
+        <span class="tag">GPS</span><span class="tag">ArcGIS</span><span class="tag">Geodatabase</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <p class="project-num" style="margin-bottom: 0.75rem;">EDUCATION · 2025–PRESENT</p>
+      <h3 style="font-size: 1rem; margin-bottom: 0.6rem;">Robotics & STEM Instruction</h3>
+      <p style="font-size: 13px; color: var(--text-muted);">Volunteer instructor at TinkaCode teaching robotics, coding, and STEM problem-solving to secondary school students across Nakuru.</p>
+      <div class="skill-tags" style="margin-top: 1rem;">
+        <span class="tag">Robotics</span><span class="tag">Coding</span><span class="tag">STEM</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">Experience & education</h2>
+  <div class="exp-items">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-period">Apr 2025 — Present</p>
+        <p class="exp-company">TinkaCode · Nakuru</p>
+      </div>
+      <div class="exp-content">
+        <h3>Robotics Instructor (Volunteer)</h3>
+        <ul>
+          <li>Visiting partner schools across Nakuru during robotics club sessions</li>
+          <li>Teaching students robotics, coding, and STEM problem-solving with hands-on tools</li>
+          <li>Inspiring next-generation innovators through practical, applied learning</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-period">May — Aug 2023</p>
+        <p class="exp-company">KeNHA · South Rift</p>
+      </div>
+      <div class="exp-content">
+        <h3>GIS Attaché — Kenya National Highways Authority</h3>
+        <ul>
+          <li>Assisted in data collection using GPS and remote sensing techniques</li>
+          <li>Conducted spatial analysis and created maps for highway projects</li>
+          <li>Maintained geo-database and updated metadata for spatial datasets</li>
+          <li>Conducted remote sensing analysis for land cover change research</li>
+          <li>Prepared reports and presentations for internal and external stakeholders</li>
+          <li>Carried out field ground-truthing and data validation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-period">2020 — 2024</p>
+        <p class="exp-company">Dedan Kimathi University</p>
+      </div>
+      <div class="exp-content">
+        <h3>BSc. Geospatial Information Science & Remote Sensing</h3>
+        <ul>
+          <li>Minor in Critical Thinking & Communication Skills</li>
+          <li>Final-year research: spatio-temporal prediction of sunflower cultivation suitability, Njoro Constituency</li>
+          <li>Class captain for four years — leadership and peer coordination</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's connect</p>
+  <h2 class="section-title">Get in touch</h2>
+  <p class="sub">Open to GIS projects, remote sensing work, data analysis, and freelance design opportunities.</p>
+  <div class="contact-links">
+    <a href="mailto:nyaucheokello01@gmail.com" class="contact-item">✉ nyaucheokello01@gmail.com</a>
+    <a href="tel:+254701372007" class="contact-item">✆ +254 701 372 007</a>
+    <a href="https://linkedin.com/in/nyauche-otieno-034634384" target="_blank" class="contact-item">↗ LinkedIn</a>
+    <span class="contact-item" style="cursor: default;">📍 Nakuru, Kenya</span>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Nyauche Okello Otieno</p>
+  <p>GIS · Remote Sensing · Data · Design</p>
+</footer>
+
+</body>
+</html>
